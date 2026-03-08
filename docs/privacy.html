@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — ScreenRecSkr</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0E; color: #ccc; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+        h1 { color: #fff; font-size: 32px; margin-bottom: 8px; }
+        h1 span { color: #14F195; }
+        h2 { color: #14F195; font-size: 18px; margin-top: 32px; margin-bottom: 12px; }
+        h3 { color: #ccc; font-size: 16px; margin-top: 20px; margin-bottom: 8px; }
+        p, li { color: #999; font-size: 14px; margin: 8px 0; }
+        ul, ol { margin-left: 20px; }
+        a { color: #9945FF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        strong { color: #ccc; }
+        .subtitle { color: #999; font-size: 14px; margin-bottom: 24px; }
+        .footer { border-top: 1px solid #222; padding-top: 24px; margin-top: 48px; color: #555; font-size: 13px; }
+        .nav { border-bottom: 1px solid #222; padding-bottom: 16px; margin-bottom: 32px; }
+        .nav a { margin-right: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="sanctions.html">Sanctions</a>
+            <a href="copyright.html">Copyright</a>
+            <a href="license.html">License</a>
+        </div>
+
+        <h1>Privacy Policy &mdash; Screen<span>Rec</span>Skr</h1>
+        <p class="subtitle"><strong>Effective Date: March 2026</strong></p>
+
+        <h2>1. Overview</h2>
+        <p>ScreenRecSkr ("the App") is published by MidMightBit Games, based in Melbourne, VIC, Australia. The App is a blockchain-verified screen recording tool for the Solana Seeker device.</p>
+        <p>ScreenRecSkr is built with privacy as a core principle. We do not collect personal data, we do not use analytics or tracking services, we do not store data in the cloud, and we do not serve advertisements. All recordings and data remain on your device.</p>
+        <p><strong style="color: #FF4444;">Critical Privacy Commitment:</strong> ScreenRecSkr does <strong style="color: #FF4444;">NOT</strong> upload, transmit, or share your screen recordings with anyone. All recordings are stored locally on your device. Only SHA-256 hashes (not the recordings themselves) are written to the blockchain.</p>
+
+        <h2>2. Legal Basis for Data Processing</h2>
+        <p>Under the EU GDPR and UK GDPR, the legal basis for processing your wallet public address is <strong>legitimate interest</strong> (Article 6(1)(f)). Under the Australian Privacy Act 1988, the wallet public address is collected in accordance with APP 3 for on-chain identity verification.</p>
+
+        <h2>3. How On-Chain Proofs Work</h2>
+        <ul>
+            <li>A SHA-256 hash is computed locally from the recording file</li>
+            <li>The hash is a fixed-length, irreversible string &mdash; the recording cannot be reconstructed from it</li>
+            <li>Only the hash is submitted to the Solana blockchain via the Memo Program</li>
+            <li>The actual recording file never leaves your device</li>
+        </ul>
+
+        <h2>4. Data We Store Locally</h2>
+        <h3>Recordings (Local Only)</h3>
+        <ul>
+            <li>Screen recording video files stored in device storage</li>
+            <li>SHA-256 hashes and on-chain transaction signatures</li>
+            <li>Recording metadata (duration, resolution, timestamp)</li>
+        </ul>
+        <h3>App Settings (Local Only)</h3>
+        <ul>
+            <li>Recording preferences (resolution, fps, codec, audio source)</li>
+            <li>Proof recording preferences</li>
+            <li>Stored in standard SharedPreferences</li>
+        </ul>
+        <h3>Wallet Public Address (Optional, Encrypted)</h3>
+        <ul>
+            <li>Encrypted using Android EncryptedSharedPreferences (AES-256-GCM)</li>
+            <li>Used solely for SGT verification and proof recording payments</li>
+            <li>We never request, access, or store your private keys</li>
+        </ul>
+
+        <h2>5. Data We Do NOT Collect</h2>
+        <ul>
+            <li>Screen recording content (never uploaded or transmitted)</li>
+            <li>Personal information (name, email, address)</li>
+            <li>Location data</li>
+            <li>Device identifiers or usage analytics</li>
+            <li>Crash reports or advertising identifiers</li>
+            <li>Private keys or seed phrases</li>
+            <li>Payment card details</li>
+        </ul>
+
+        <h2>6. Screen Recording Permission</h2>
+        <p>ScreenRecSkr requires the <strong>MEDIA_PROJECTION</strong> permission to capture your screen. This permission is granted per-session via Android's system dialog. The App also uses <strong>RECORD_AUDIO</strong> for optional microphone capture and <strong>FOREGROUND_SERVICE_MEDIA_PROJECTION</strong> for recording in the background.</p>
+        <p>All captured content stays on your device. Nothing is uploaded to any server.</p>
+
+        <h2>7. Network Requests</h2>
+        <ul>
+            <li><strong>Solana RPC Endpoint:</strong> To verify SGT ownership and submit proof transactions. Your wallet public address is sent as part of the query.</li>
+            <li><strong>Mobile Wallet Adapter (MWA):</strong> Local device-to-device communication. Does not leave your device.</li>
+        </ul>
+        <p>All network communications use HTTPS/TLS encryption.</p>
+
+        <h2>8. Data Storage and Security</h2>
+        <ul>
+            <li>Wallet public address encrypted with AES-256</li>
+            <li>HTTPS enforced for all connections</li>
+            <li>No cloud storage, no remote backups</li>
+            <li><strong>allowBackup</strong> set to <strong>false</strong></li>
+        </ul>
+
+        <h2>9. No Accounts Created</h2>
+        <p>ScreenRecSkr does not create user accounts. There is no registration or login system. Wallet connection is optional.</p>
+
+        <h2>10. Third-Party Services</h2>
+        <p>The App does NOT include any analytics, advertising, crash reporting, social media, or cloud storage SDKs.</p>
+
+        <h2>11. Data Retention</h2>
+        <p>Data is retained locally until you delete recordings, clear App data, or uninstall. On-chain hashes are immutable and cannot be deleted.</p>
+
+        <h2>12. Your Rights</h2>
+        <h3>Right to Delete</h3>
+        <p>Delete all data by disconnecting your wallet, clearing App data, or uninstalling.</p>
+        <h3>Right to Access</h3>
+        <p>All data is visible within the App.</p>
+        <h3>Right to Lodge a Complaint</h3>
+        <ul>
+            <li><strong>Australia:</strong> OAIC &mdash; <a href="https://www.oaic.gov.au">oaic.gov.au</a></li>
+            <li><strong>EU/EEA:</strong> Your local Data Protection Authority</li>
+            <li><strong>UK:</strong> ICO &mdash; <a href="https://ico.org.uk">ico.org.uk</a></li>
+        </ul>
+
+        <h2>13. California Residents (CCPA/CPRA)</h2>
+        <p>We do not sell or share personal information. You can delete all data by uninstalling the App.</p>
+
+        <h2>14. Brazilian Residents (LGPD)</h2>
+        <p>You may withdraw consent at any time by disconnecting your wallet.</p>
+
+        <h2>15. Canadian Residents (PIPEDA)</h2>
+        <p>The App processes only your wallet public address locally. Withdraw consent by disconnecting your wallet.</p>
+
+        <h2>16. Children's Privacy</h2>
+        <p>ScreenRecSkr is not directed at children under 13. We do not knowingly collect data from anyone under 13.</p>
+
+        <h2>17. Changes to This Policy</h2>
+        <p>We may update this policy from time to time. Continued use constitutes acceptance.</p>
+
+        <h2>18. Contact</h2>
+        <p><strong>MidMightBit Games</strong><br>Melbourne, VIC, Australia<br>Email: <a href="mailto:aardappvark@proton.me">aardappvark@proton.me</a></p>
+
+        <div class="footer">
+            <p>&copy; 2026 MidMightBit Games. Melbourne, VIC, Australia.</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Home</a> &middot;
+                <a href="terms.html">Terms</a> &middot;
+                <a href="disclaimer.html">Disclaimer</a> &middot;
+                <a href="sanctions.html">Sanctions</a> &middot;
+                <a href="copyright.html">Copyright</a> &middot;
+                <a href="license.html">License</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

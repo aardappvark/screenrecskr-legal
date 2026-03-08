@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — ScreenRecSkr</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0E; color: #ccc; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+        h1 { color: #fff; font-size: 32px; margin-bottom: 8px; }
+        h1 span { color: #14F195; }
+        h2 { color: #14F195; font-size: 18px; margin-top: 32px; margin-bottom: 12px; }
+        p, li { color: #999; font-size: 14px; margin: 8px 0; }
+        ul { margin-left: 20px; }
+        a { color: #9945FF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .warning { color: #FFE156; font-weight: bold; }
+        .important { color: #FF4444; font-weight: bold; }
+        .date { color: #666; font-size: 12px; margin-bottom: 24px; }
+        .nav { border-bottom: 1px solid #222; padding-bottom: 16px; margin-bottom: 32px; }
+        .nav a { margin-right: 20px; font-size: 14px; }
+        .footer { border-top: 1px solid #222; padding-top: 24px; margin-top: 48px; color: #555; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="sanctions.html">Sanctions</a>
+            <a href="copyright.html">Copyright</a>
+            <a href="license.html">License</a>
+        </div>
+
+        <h1>Terms of <span>Service</span></h1>
+        <p class="date">Effective: March 2026</p>
+
+        <p>These Terms of Service ("Terms") govern your use of ScreenRecSkr ("the App"), a blockchain-verified screen recording application for the Solana Seeker device, developed by MidMightBit Games ("we", "us", "our"). By installing, accessing, or using the App, you agree to be bound by these Terms.</p>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>By downloading, installing, or using ScreenRecSkr, you acknowledge that you have read, understood, and agree to be bound by these Terms, our <a href="privacy.html">Privacy Policy</a>, our <a href="disclaimer.html">Disclaimer &amp; Risk Disclosure</a>, and our <a href="sanctions.html">Sanctions Policy</a>.</p>
+
+        <h2>2. Description of Service</h2>
+        <p>ScreenRecSkr is a screen recording application that captures your device screen, computes SHA-256 hashes of recordings, and writes immutable proofs to the Solana blockchain via the Memo Program.</p>
+        <ul>
+            <li>Screen recording at 480p to 4K resolution, 24/30/60 fps</li>
+            <li>H.264 and H.265 codec support with mic and system audio</li>
+            <li>SHA-256 hashing and on-chain proof recording</li>
+            <li>Hardware-backed signing via Seeker Seed Vault (TEE)</li>
+            <li>Device attestation with hardware fingerprint</li>
+            <li>Built-in video trimming</li>
+            <li>Optional wallet connection for SGT verification and proof recording payments</li>
+        </ul>
+
+        <h2>3. Recording Responsibility</h2>
+        <p class="important">YOU ARE SOLELY RESPONSIBLE FOR ALL CONTENT YOU RECORD USING SCREENRECSKR.</p>
+        <p>You acknowledge and agree that:</p>
+        <ul>
+            <li>You must have the legal right to record any content captured by the App</li>
+            <li>You must comply with all applicable laws regarding screen recording, including consent and privacy laws</li>
+            <li>Recording copyrighted content, confidential information, or private communications without authorisation may violate applicable laws</li>
+            <li>MidMightBit Games has no access to, control over, or responsibility for any content you record</li>
+            <li>All recordings are stored locally on your device only &mdash; we never see, upload, or process your recordings</li>
+        </ul>
+
+        <h2>4. Nature of On-Chain Proofs</h2>
+        <p>You acknowledge and agree that:</p>
+        <ul>
+            <li>SHA-256 hashes are <strong style="color: #ccc;">one-way cryptographic functions</strong> &mdash; the original recording cannot be reconstructed from the hash</li>
+            <li>Proofs recorded on the Solana blockchain are <strong style="color: #FF4444;">immutable and permanent</strong> &mdash; they cannot be edited, deleted, or removed</li>
+            <li>On-chain proofs verify that a specific file existed at a specific time, but are <strong style="color: #FF4444;">not legal evidence</strong> in any jurisdiction unless specifically accepted as such</li>
+            <li>Proof accuracy depends on the integrity of your device and the recording process</li>
+        </ul>
+
+        <h2>5. Eligibility</h2>
+        <p>To use ScreenRecSkr, you must:</p>
+        <ul>
+            <li>Be at least 18 years of age or the age of majority in your jurisdiction</li>
+            <li>Own or have authorised access to the device on which the App is installed</li>
+            <li>Not be located in, a resident of, or a national of any region listed in our <a href="sanctions.html">Sanctions Policy</a></li>
+            <li>Not be on any sanctioned persons list maintained by OFAC, the EU, UK OFSI, the UN, or Australian DFAT</li>
+        </ul>
+
+        <h2>6. Wallet Connection</h2>
+        <p>The App offers optional Solana wallet connection via Sign In With Solana (SIWS). By connecting your wallet:</p>
+        <ul>
+            <li>Wallet connection is used for platform identity verification, SGT checking, and proof recording payments</li>
+            <li>Your public wallet address is stored locally on your device</li>
+            <li>The App may initiate on-chain transactions for proof recording, but only with your explicit approval via your wallet</li>
+            <li>You are solely responsible for the security of your wallet, private keys, and seed phrases</li>
+            <li>We have no access to your private keys and cannot recover lost funds</li>
+        </ul>
+
+        <h2>7. Payments and Proof Recording</h2>
+        <p>SGT holders get unlimited proof recording for free. Non-SGT holders receive 3 free sessions per day; additional sessions cost 0.01 SOL or 0.01 SKR each.</p>
+        <ul>
+            <li>All payments are final and non-refundable once confirmed on-chain</li>
+            <li>Transaction fees (network gas) are your responsibility</li>
+            <li>Payment amounts are denominated in SOL or SKR &mdash; we do not guarantee any fiat currency equivalent</li>
+        </ul>
+
+        <h2>8. No Financial Services</h2>
+        <p class="important">SCREENRECSKR IS NOT A FINANCIAL SERVICE, EXCHANGE, BROKER, CUSTODIAN, OR INVESTMENT PLATFORM.</p>
+        <p>The App does not provide investment, financial, tax, or legal advice; operate as an exchange or broker; custody or manage your digital assets; or facilitate trading or speculative activity.</p>
+
+        <h2>9. Not Legal Evidence</h2>
+        <p class="important">ON-CHAIN PROOFS RECORDED BY SCREENRECSKR DO NOT CONSTITUTE LEGAL EVIDENCE IN ANY JURISDICTION.</p>
+        <p>On-chain proofs are cryptographic records only. They may not be admissible in court, do not prove content authenticity beyond hash matching, and do not replace official forensic tools or chain-of-custody procedures.</p>
+
+        <h2>10. Regional Restrictions</h2>
+        <p>The App is not available in certain regions due to sanctions compliance. See our <a href="sanctions.html">Sanctions Policy</a> for the full list. You represent that you are not in a restricted region and will not circumvent geographic restrictions.</p>
+
+        <h2>11. Acceptable Use</h2>
+        <p>You agree not to:</p>
+        <ul>
+            <li>Record content you do not have the legal right to capture</li>
+            <li>Use recordings to infringe copyrights, violate privacy, or break applicable laws</li>
+            <li>Circumvent regional restrictions or sanctions compliance features</li>
+            <li>Reverse engineer, decompile, or disassemble the App</li>
+            <li>Misrepresent on-chain proofs as certified legal evidence</li>
+        </ul>
+
+        <h2>12. Limitation of Liability</h2>
+        <p class="warning">TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MIDMIGHTBIT GAMES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE APP.</p>
+        <p>Our total aggregate liability shall not exceed <strong style="color: #ccc;">AUD $10.00</strong>.</p>
+
+        <h2>13. Disclaimer of Warranties</h2>
+        <p class="warning">THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND.</p>
+
+        <h2>14. Australian Consumer Law</h2>
+        <p>Nothing in these Terms excludes or limits any consumer guarantee under the Australian Consumer Law (Schedule 2 of the <em>Competition and Consumer Act 2010</em> (Cth)) that cannot be excluded or limited by law.</p>
+
+        <h2>15. Indemnification</h2>
+        <p>You agree to indemnify and hold harmless MidMightBit Games from any claims arising from your use of the App, content you record, your violation of these Terms, or your violation of applicable law.</p>
+
+        <h2>16. Termination</h2>
+        <p>We may update, suspend, or discontinue the App at any time. On-chain proofs already recorded remain on the blockchain permanently.</p>
+
+        <h2>17. Changes to Terms</h2>
+        <p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+
+        <h2>18. Governing Law</h2>
+        <p>These Terms are governed by the laws of the State of Victoria and the Commonwealth of Australia.</p>
+
+        <h2>19. Contact</h2>
+        <p><a href="mailto:aardappvark@proton.me">aardappvark@proton.me</a></p>
+        <p style="margin-top: 4px;">MidMightBit Games<br>Melbourne, VIC, Australia</p>
+
+        <div class="footer">
+            <p>&copy; 2026 MidMightBit Games. Melbourne, VIC, Australia.</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Home</a> &middot;
+                <a href="privacy.html">Privacy</a> &middot;
+                <a href="disclaimer.html">Disclaimer</a> &middot;
+                <a href="sanctions.html">Sanctions</a> &middot;
+                <a href="copyright.html">Copyright</a> &middot;
+                <a href="license.html">License</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
