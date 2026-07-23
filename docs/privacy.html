@@ -41,7 +41,7 @@
 
         <h2>1. Overview</h2>
         <p>ScreenRecSkr ("the App") is published by MidMightBit Games, based in Melbourne, VIC, Australia. The App is a blockchain-verified screen recording tool for the Solana Seeker device.</p>
-        <p>ScreenRecSkr is built with privacy as a core principle. We do not collect personal data, we do not use analytics or tracking services, we do not store data in the cloud, and we do not serve advertisements. All recordings and data remain on your device.</p>
+        <p>ScreenRecSkr is built with privacy as a core principle. We do not collect personal data, we do not use third-party analytics, tracking, or advertising services, and we do not store your recordings in the cloud. All recordings and settings remain on your device. The only usage information we collect is fully anonymous, aggregate event counts that cannot identify you or your device &mdash; see <strong>Section 7a</strong>.</p>
         <p><strong style="color: #FF4444;">Critical Privacy Commitment:</strong> ScreenRecSkr does <strong style="color: #FF4444;">NOT</strong> upload, transmit, or share your screen recordings with anyone. All recordings are stored locally on your device. Only SHA-256 hashes (not the recordings themselves) are written to the blockchain.</p>
 
         <h2>2. Legal Basis for Data Processing</h2>
@@ -79,9 +79,10 @@
         <ul>
             <li>Screen recording content (never uploaded or transmitted)</li>
             <li>Personal information (name, email, address)</li>
-            <li>Location data</li>
-            <li>Device identifiers or usage analytics</li>
-            <li>Crash reports or advertising identifiers</li>
+            <li>Precise location data (we never use GPS or the location permission)</li>
+            <li>Device identifiers, advertising identifiers, or any per-user / per-install identifier &mdash; not even a random one</li>
+            <li>Any personally identifiable usage data (usage analytics are anonymous and aggregate only &mdash; see Section 7a)</li>
+            <li>Crash reports</li>
             <li>Private keys or seed phrases</li>
             <li>Payment card details</li>
         </ul>
@@ -94,8 +95,20 @@
         <ul>
             <li><strong>Solana RPC Endpoint:</strong> To verify SGT ownership and submit proof transactions. Your wallet public address is sent as part of the query.</li>
             <li><strong>Mobile Wallet Adapter (MWA):</strong> Local device-to-device communication. Does not leave your device.</li>
+            <li><strong>Anonymous Analytics Endpoint:</strong> The App sends anonymous, aggregate usage events to our own Cloudflare endpoint. No personal data, IP address, wallet address, recording, or device/install identifier is sent or stored &mdash; see Section 7a.</li>
         </ul>
         <p>All network communications use HTTPS/TLS encryption.</p>
+
+        <h2>7a. Anonymous Usage Analytics</h2>
+        <p>To understand how many people use ScreenRecSkr and in which countries, the App sends anonymous, aggregate usage events (for example: the app was opened, a recording was started, a wallet was connected, terms were accepted, a payment was made). This helps us improve the App and report reach transparently.</p>
+        <p><strong>What is sent:</strong> only the name of the event (e.g. <em>app_open</em>). Nothing else is included in the request body.</p>
+        <p><strong>What is <span style="color:#FF4444;">never</span> sent or stored:</strong></p>
+        <ul>
+            <li>No IP address &mdash; our server never logs or stores it. Your approximate country/city is derived at the Cloudflare network edge from the connection and is used only to increment an aggregate country counter.</li>
+            <li>No device ID, advertising ID, or per-install identifier &mdash; not even a random UUID, so events cannot be linked to you or across sessions.</li>
+            <li>No wallet address, recording, file, hash, or any content.</li>
+        </ul>
+        <p>The backend stores <strong>only</strong> aggregate counts of the form (event type, country, city, date). Because this data is truly anonymous and cannot identify any individual, it is non-personal data under <strong>GDPR Recital 26</strong> and equivalent provisions of the CCPA/CPRA, LGPD, APPI, PIPA, and the Australian Privacy Act, and does not require consent. These aggregate figures are published for transparency at <a href="https://screenrecskr-analytics.aardappvark.workers.dev/public-stats">screenrecskr-analytics.aardappvark.workers.dev/public-stats</a>.</p>
 
         <h2>8. Data Storage and Security</h2>
         <ul>
@@ -109,7 +122,7 @@
         <p>ScreenRecSkr does not create user accounts. There is no registration or login system. Wallet connection is optional.</p>
 
         <h2>10. Third-Party Services</h2>
-        <p>The App does NOT include any analytics, advertising, crash reporting, social media, or cloud storage SDKs.</p>
+        <p>The App does NOT include any third-party analytics, advertising, crash reporting, social media, or cloud storage SDKs. The anonymous usage analytics described in Section 7a run on our own first-party Cloudflare endpoint, not a third-party analytics provider, and store no personal data.</p>
 
         <h2>11. Data Retention</h2>
         <p>Data is retained locally until you delete recordings, clear App data, or uninstall. On-chain hashes are immutable and cannot be deleted.</p>
