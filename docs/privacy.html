@@ -37,7 +37,7 @@
         </div>
 
         <h1>Privacy Policy &mdash; Screen<span>Rec</span>Skr</h1>
-        <p class="subtitle"><strong>Effective Date: March 2026</strong></p>
+        <p class="subtitle"><strong>Effective Date: March 2026 &middot; Last updated: 7 August 2026</strong></p>
 
         <h2>1. Overview</h2>
         <p>ScreenRecSkr ("the App") is published by MidMightBit Games, based in Melbourne, VIC, Australia. The App is a blockchain-verified screen recording tool for the Solana Seeker device.</p>
@@ -51,7 +51,9 @@
         <ul>
             <li>A SHA-256 hash is computed locally from the recording file</li>
             <li>The hash is a fixed-length, irreversible string &mdash; the recording cannot be reconstructed from it</li>
-            <li>Only the hash is submitted to the Solana blockchain via the Memo Program</li>
+            <li>The proof memo submitted to the Solana blockchain via the Memo Program contains: an app tag (&ldquo;SCREENRECSKR&rdquo;), the SHA-256 hash, <strong>the recording's file name</strong> (including any custom file-name prefix you have set), a Unix timestamp, and a 16-character <strong>device fingerprint</strong> (a SHA-256-derived hash of device build properties &mdash; not a serial number, but stable for your device model/build). Batch proofs carry several comma-separated hashes in place of a file name</li>
+            <li>Because the memo transaction is signed by your wallet, your <strong>wallet public address</strong> is also permanently and publicly linked to the proof on-chain</li>
+            <li>Everything in the memo is public and immutable &mdash; avoid personal information in custom file-name prefixes (the App shows the same caution next to the prefix setting)</li>
             <li>The actual recording file never leaves your device</li>
         </ul>
 
@@ -68,10 +70,10 @@
             <li>Proof recording preferences</li>
             <li>Stored in standard SharedPreferences</li>
         </ul>
-        <h3>Wallet Public Address (Optional, Encrypted)</h3>
+        <h3>Wallet Public Address (Optional)</h3>
         <ul>
-            <li>Encrypted using Android EncryptedSharedPreferences (AES-256-GCM)</li>
-            <li>Used solely for SGT verification and proof recording payments</li>
+            <li>Stored in the App's private, OS-sandboxed SharedPreferences on your device. It is a public key &mdash; not a secret &mdash; and is not additionally encrypted by the App</li>
+            <li>Used for SGT verification, payments and restoring purchases from your on-chain history</li>
             <li>We never request, access, or store your private keys</li>
         </ul>
 
@@ -93,7 +95,7 @@
 
         <h2>7. Network Requests</h2>
         <ul>
-            <li><strong>Solana RPC Endpoint:</strong> To verify SGT ownership and submit proof transactions. Your wallet public address is sent as part of the query.</li>
+            <li><strong>Solana RPC Endpoint:</strong> To verify SGT ownership, submit payment and proof transactions, and &mdash; when you tap <em>Restore Purchases</em> &mdash; perform a read-only lookup of your wallet's public transaction history to detect a prior Pro payment, the App sends your wallet's public address to the Solana RPC provider <strong>api.mainnet-beta.solana.com</strong> (Solana Foundation). The provider receives your IP address and the public address. Private keys never leave your wallet. Restore signs nothing and moves no funds.</li>
             <li><strong>Mobile Wallet Adapter (MWA):</strong> Local device-to-device communication. Does not leave your device.</li>
             <li><strong>Anonymous Analytics Endpoint:</strong> The App sends anonymous, aggregate usage events to our own Cloudflare endpoint. No personal data, IP address, wallet address, recording, or device/install identifier is sent or stored &mdash; see Section 7a.</li>
         </ul>
@@ -108,14 +110,15 @@
             <li>No device ID, advertising ID, or per-install identifier &mdash; not even a random UUID, so events cannot be linked to you or across sessions.</li>
             <li>No wallet address, recording, file, hash, or any content.</li>
         </ul>
-        <p>The backend stores <strong>only</strong> aggregate counts of the form (event type, country, city, date). Because this data is truly anonymous and cannot identify any individual, it is non-personal data under <strong>GDPR Recital 26</strong> and equivalent provisions of the CCPA/CPRA, LGPD, APPI, PIPA, and the Australian Privacy Act, and does not require consent. These aggregate figures are published for transparency at <a href="https://screenrecskr-analytics.aardappvark.workers.dev/public-stats">screenrecskr-analytics.aardappvark.workers.dev/public-stats</a>.</p>
+        <p>The backend stores <strong>only</strong> aggregate counts of the form (event type, country, region, city, date). Because this data is truly anonymous and cannot identify any individual, it is non-personal data under <strong>GDPR Recital 26</strong> and equivalent provisions of the CCPA/CPRA, LGPD, APPI, PIPA, and the Australian Privacy Act, and does not require consent. These aggregate figures are published for transparency at <a href="https://screenrecskr-analytics.aardappvark.workers.dev/public-stats">screenrecskr-analytics.aardappvark.workers.dev/public-stats</a>.</p>
 
         <h2>8. Data Storage and Security</h2>
         <ul>
-            <li>Wallet public address encrypted with AES-256</li>
+            <li>Your wallet public address (a public key, not a secret) is stored in the App's private, OS-sandboxed storage on your device</li>
             <li>HTTPS enforced for all connections</li>
-            <li>No cloud storage, no remote backups</li>
-            <li><strong>allowBackup</strong> set to <strong>false</strong></li>
+            <li>We operate no server that stores your recordings or wallet data &mdash; your recordings never leave your device</li>
+            <li><strong>Android Auto Backup</strong> is enabled so your recording preferences and one-time Pro entitlement survive an uninstall, reinstall, or move to a new device. Your wallet data (public address, label and SGT status) is <strong>excluded</strong> from both cloud backup and direct device transfer</li>
+            <li>Your Pro entitlement can additionally be recovered directly from the blockchain at any time via <em>Restore Purchases</em> &mdash; a read-only lookup of your wallet's public on-chain history (see Section 7). This is the authoritative recovery path and does not depend on Auto Backup</li>
         </ul>
 
         <h2>9. No Accounts Created</h2>
